@@ -23,32 +23,27 @@ the same page.
 
 ## First-time server setup
 
-Two cPanel hosts, two GitHub Environments — never one shared FTP account.
+This project publishes only to production: `https://markletile.com`.
+There is no staging host.
 
-**Staging** deploys on every push to `main`.
-**Production** is `https://markletile.com`. It deploys only when you run the
-workflow by hand.
-
-For each host:
+On the production host:
 
 1. Create the domain or subdomain in cPanel; note the document root.
 2. Issue the SSL certificate (AutoSSL) **before** the first deploy — `.htaccess`
    force-redirects to HTTPS and will loop against a missing certificate.
-3. Create an FTP account **scoped to that document root**. Staging and production
-   must not share an account.
+3. Create an FTP account **scoped to that document root**.
 
 ### GitHub Environments
 
-Create Environments named `staging` and `production` under
-Settings → Environments. Put secrets and variables **on the environment**, not at
-repository level.
+Create an Environment named `production` under Settings → Environments.
+Put secrets and variables **on the environment**, not at repository level.
 
 Environment variables (`vars`):
 
-| Variable         | `staging`                         | `production`             |
-| ---------------- | --------------------------------- | ------------------------ |
-| `SITE_URL`       | Staging origin, no trailing slash | `https://markletile.com` |
-| `ALLOW_INDEXING` | `false`                           | `true`                   |
+| Variable         | `production`             |
+| ---------------- | ------------------------ |
+| `SITE_URL`       | `https://markletile.com` |
+| `ALLOW_INDEXING` | `true`                   |
 
 Environment secrets (variables work if the secret is unset):
 
@@ -71,9 +66,8 @@ sitemap all follow it. `ALLOW_INDEXING=false` forces `noindex`, emits a
 
 `.github/workflows/deploy.yml`:
 
-- **Push to `main`** → environment `staging`.
-- **Actions → Deploy → Run workflow** → choose `staging` or `production`. The
-  dropdown defaults to `staging`.
+- **Push to `main`** → environment `production` (`https://markletile.com`).
+- **Actions → Deploy → Run workflow** redeploys production without a new commit.
 
 Each run: install → `verify` → PHPMailer → `build` (with that environment's
 `SITE_URL` / `ALLOW_INDEXING`) → FTPS upload of `dist/`. A type error or
@@ -82,7 +76,7 @@ malformed frontmatter fails in CI instead of shipping.
 Manual fallback:
 
 ```bash
-SITE_URL=https://staging.example.com ALLOW_INDEXING=false npm run build
+SITE_URL=https://markletile.com ALLOW_INDEXING=true npm run build
 ```
 
 Then upload the contents of `dist/`.

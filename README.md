@@ -20,7 +20,7 @@ until a project needs one.
 | `astro.config.mjs` → production origin          | Fallback when `SITE_URL` is unset                        | required   |
 | `site.ts` → `formEndpoint` / `recaptchaSiteKey` | PHP form handler + reCAPTCHA v3 site key                 | optional   |
 | `site.ts` → `analytics` / `verification`        | Per-platform IDs — blank means that vendor ships nothing | optional   |
-| GitHub Environment `staging` / `production`     | `SITE_URL`, `ALLOW_INDEXING`, FTP host/user/password     | to publish |
+| GitHub Environment `production`                 | `SITE_URL`, `ALLOW_INDEXING`, FTP host/user/password     | to publish |
 | `_templates/collection/`                        | Copy only if the site needs a blog or similar            | optional   |
 
 ## Commands

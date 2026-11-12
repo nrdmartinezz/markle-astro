@@ -5,7 +5,7 @@ import ContactBlock from '../components/blocks/ContactBlock.astro';
 import FAQ from '../components/blocks/FAQ.astro';
 import CTABanner from '../components/blocks/CTABanner.astro';
 import { site } from '../config/site';
-import { descriptions, faqs } from '../data/faqs';
+import { contactFaqs, descriptions } from '../data/faqs';
 import hero from '../assets/markle/hero-page.webp';
 
 const phone = {
@@ -16,14 +16,14 @@ const phone = {
 ---
 
 <BaseLayout
-  title="Contact Us – Markle Tile"
+  title="Free On-Site Estimate in Fort Myers | Markle Tile"
   titleExact
   description={descriptions.contact}
   breadcrumbs={[
     { name: 'Home', href: '/' },
     { name: 'Contact Us', href: '/contact-us/' },
   ]}
-  faqs={faqs}
+  faqs={contactFaqs}
 >
   <OverlayHero
     size="short"
@@ -31,7 +31,8 @@ const phone = {
     image={hero}
     imageAlt="Installer combing thinset and setting a wood-look floor tile"
     eyebrow="Contact Us"
-    title="Get in Touch With Our Team"
+    title="Request a free estimate in Fort Myers"
+    titleAccent="Fort Myers"
   />
 
   <ContactBlock
@@ -54,17 +55,17 @@ const phone = {
     background="muted"
     align="center"
     eyebrow="Common Questions"
-    title="Service FAQs"
-    titleAccent="FAQs"
-    body="Have questions before you call? We've answered the most common ones below. For anything else, don't hesitate to reach out — we're always happy to talk through your project."
-    items={faqs}
+    title="Before you call"
+    titleAccent="you call"
+    body="Hours, what to bring, and how fast we reply. Service and city questions are answered on those pages."
+    items={contactFaqs}
     schema={false}
   />
 
   <CTABanner
     background="accent"
-    title="Ready To Start Your Next Project?"
-    body="Get a free quote or schedule a consultation with our team. We'll discuss your vision and deliver honest, expert guidance — no pressure, no obligation."
-    actions={[{ label: 'Request a Quote', href: '/contact-us/' }, phone]}
+    title="Prefer to look through the work first?"
+    body="The services hub lists tile, kitchens, bathrooms, windows, doors, trim, and veneer. Call if you already know the room."
+    actions={[{ label: 'View Our Services', href: '/our-services/' }, phone]}
   />
 </BaseLayout>

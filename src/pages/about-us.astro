@@ -11,7 +11,8 @@ import FeatureSplit from '../components/blocks/FeatureSplit.astro';
 import FAQ from '../components/blocks/FAQ.astro';
 import CTABanner from '../components/blocks/CTABanner.astro';
 import { site } from '../config/site';
-import { descriptions, faqs } from '../data/faqs';
+import { areas, areaPath } from '../data/areas';
+import { aboutFaqs, descriptions } from '../data/faqs';
 import hero from '../assets/markle/hero-page.webp';
 import aerial from '../assets/markle/service-area.webp';
 import pier from '../assets/markle/local-business.webp';
@@ -25,14 +26,14 @@ const phone = {
 ---
 
 <BaseLayout
-  title="About Us – Markle Tile"
+  title="About Markle Tile | Fort Myers Renovation Contractor"
   titleExact
   description={descriptions.about}
   breadcrumbs={[
     { name: 'Home', href: '/' },
     { name: 'About Us', href: '/about-us/' },
   ]}
-  faqs={faqs}
+  faqs={aboutFaqs}
 >
   <OverlayHero
     size="short"
@@ -131,17 +132,35 @@ const phone = {
     titleAccent="Southwest Florida"
     image={street}
     imageAlt="Palm-lined street in downtown Fort Myers"
-    body={`Based out of our Fort Myers location at 11000 Metro Parkway, we proudly serve homeowners and businesses throughout Lee County and the greater Southwest Florida region. Whether you're in Cape Coral, Bonita Springs, Estero, Naples, or Lehigh Acres, our team is ready to bring the same level of craftsmanship and care to your home.\n\nSouthwest Florida's warm, humid climate demands tile and renovation work that's built to last. We understand the local conditions — from salt air near the coast to the intense summer heat — and we select materials and techniques that hold up beautifully in the SWFL environment year after year.`}
+    body={`Based at ${site.business.address.street} in Fort Myers, we serve Lee County and the greater Southwest Florida region. Cape Coral, Bonita Springs, Estero, and Lehigh Acres are on the Lee County side of that map. Naples is in Collier County, at the south end of the area, and we still schedule estimates there.\n\nSouthwest Florida's warm, humid climate demands tile and renovation work that's built to last. We understand the local conditions — from salt air near the coast to the intense summer heat — and we select materials and techniques that hold up in that environment.`}
+  />
+
+  <MediaCards
+    background="muted"
+    align="center"
+    columns={3}
+    eyebrow="Cities"
+    title="The cities on our list"
+    titleAccent="on our list"
+    body="Each city has its own page, including how permits work there. Naples is the Collier County exception."
+    variant="solid"
+    items={areas.map((area) => ({
+      title: area.name,
+      body: area.summary,
+      href: areaPath(area.slug),
+      icon: 'lucide:map-pin',
+      tone: 'copper' as const,
+      linkLabel: 'View city',
+    }))}
   />
 
   <FAQ
-    background="muted"
     align="center"
-    eyebrow="Common Questions"
-    title="Service FAQs"
-    titleAccent="FAQs"
-    body="Have questions before you call? We've answered the most common ones below. For anything else, don't hesitate to reach out — we're always happy to talk through your project."
-    items={faqs}
+    eyebrow="Common questions"
+    title="About the company"
+    titleAccent="the company"
+    body="Licensing, ownership, and how long we have worked in Fort Myers. Project questions live on the service pages."
+    items={aboutFaqs}
     schema={false}
   />
 

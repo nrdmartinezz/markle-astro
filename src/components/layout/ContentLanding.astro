@@ -1,0 +1,156 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OverlayHero from '../blocks/OverlayHero.astro';
+import FeatureSplit from '../blocks/FeatureSplit.astro';
+import MediaCards, { type MediaCard } from '../blocks/MediaCards.astro';
+import FAQ from '../blocks/FAQ.astro';
+import CTABanner from '../blocks/CTABanner.astro';
+import type { BreadcrumbEntry, FaqEntry } from '../seo/Schema.astro';
+import { site } from '../../config/site';
+
+interface SectionBlock {
+  eyebrow?: string;
+  title: string;
+  titleAccent?: string;
+  body: string;
+  image: ImageMetadata;
+  imageAlt: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  breadcrumbs: BreadcrumbEntry[];
+  faqs: FaqEntry[];
+  service: {
+    name: string;
+    description?: string;
+    url?: string;
+    areaServed?: { type: 'City' | 'AdministrativeArea'; name: string }[];
+  };
+  eyebrow: string;
+  h1: string;
+  h1Accent?: string;
+  heroImage: ImageMetadata;
+  heroAlt: string;
+  intro: string;
+  sections: SectionBlock[];
+  relatedTitle: string;
+  relatedBody?: string;
+  relatedItems: MediaCard[];
+  alsoTitle?: string;
+  alsoBody?: string;
+  alsoItems?: MediaCard[];
+  faqTitle: string;
+  faqBody: string;
+}
+
+const {
+  title,
+  description,
+  breadcrumbs,
+  faqs,
+  service,
+  eyebrow,
+  h1,
+  h1Accent,
+  heroImage,
+  heroAlt,
+  intro,
+  sections,
+  relatedTitle,
+  relatedBody,
+  relatedItems,
+  alsoTitle,
+  alsoBody,
+  alsoItems = [],
+  faqTitle,
+  faqBody,
+} = Astro.props;
+
+const phone = {
+  label: `Call Us: ${site.business.phone}`,
+  href: `tel:${site.business.phoneHref}`,
+  variant: 'outline-inverse' as const,
+};
+
+const estimate = { label: 'Request a Free Estimate', href: '/contact-us/' };
+---
+
+<BaseLayout
+  title={title}
+  titleExact
+  description={description}
+  breadcrumbs={breadcrumbs}
+  faqs={faqs}
+  service={service}
+>
+  <OverlayHero
+    size="short"
+    align="start"
+    image={heroImage}
+    imageAlt={heroAlt}
+    eyebrow={eyebrow}
+    title={h1}
+    titleAccent={h1Accent}
+    body={intro}
+    actions={[estimate, phone]}
+  />
+
+  {
+    sections.map((section, index) => (
+      <FeatureSplit
+        reverse={index % 2 === 1}
+        background={index % 2 === 1 ? 'muted' : 'base'}
+        eyebrow={section.eyebrow}
+        title={section.title}
+        titleAccent={section.titleAccent}
+        image={section.image}
+        imageAlt={section.imageAlt}
+        body={section.body}
+        actions={index === 0 ? [estimate] : []}
+      />
+    ))
+  }
+
+  <MediaCards
+    background="muted"
+    align="center"
+    columns={relatedItems.length > 4 ? 3 : 2}
+    variant="solid"
+    title={relatedTitle}
+    body={relatedBody}
+    items={relatedItems}
+  />
+
+  {
+    alsoItems.length > 0 && alsoTitle && (
+      <MediaCards
+        align="center"
+        columns={3}
+        variant="solid"
+        title={alsoTitle}
+        body={alsoBody}
+        items={alsoItems}
+      />
+    )
+  }
+
+  <FAQ
+    background="base"
+    align="center"
+    eyebrow="Common questions"
+    title={faqTitle}
+    items={faqs}
+    body={faqBody}
+    schema={false}
+  />
+
+  <CTABanner
+    background="accent"
+    title="Ready to start your project?"
+    body="The estimate is free and on site. Tell us the city and the room, or call if you would rather talk it through."
+    actions={[estimate, phone]}
+  />
+</BaseLayout>

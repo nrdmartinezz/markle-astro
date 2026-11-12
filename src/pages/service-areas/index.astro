@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OverlayHero from '../../components/blocks/OverlayHero.astro';
+import MediaCards from '../../components/blocks/MediaCards.astro';
+import FAQ from '../../components/blocks/FAQ.astro';
+import CTABanner from '../../components/blocks/CTABanner.astro';
+import { site, formattedAddress } from '../../config/site';
+import { areas, areaPath } from '../../data/areas';
+import { areaIndexFaqs, descriptions } from '../../data/faqs';
+import { markleImages } from '../../lib/markleImages';
+
+const phone = {
+  label: `Call Us: ${site.business.phone}`,
+  href: `tel:${site.business.phoneHref}`,
+  variant: 'outline-inverse' as const,
+};
+---
+
+<BaseLayout
+  title="Service Areas in Southwest Florida | Markle Tile"
+  titleExact
+  description={descriptions.areas}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Service Areas', href: '/service-areas/' },
+  ]}
+  faqs={areaIndexFaqs}
+  service={{
+    name: 'Tile and renovation in Southwest Florida',
+    description: descriptions.areas,
+    url: '/service-areas/',
+  }}
+>
+  <OverlayHero
+    size="short"
+    align="start"
+    image={markleImages.heroPage}
+    imageAlt="Aerial view of Fort Myers, the base for Markle Tile’s Southwest Florida service area"
+    eyebrow="Service areas"
+    title="Where Markle Tile works"
+    titleAccent="Markle Tile works"
+    body={`Markle Tile serves six Southwest Florida cities from ${formattedAddress}. Fort Myers, Cape Coral, Bonita Springs, Estero, and Lehigh Acres are in Lee County. Naples is in Collier County. Estimates are free. Call ${site.business.phone}.`}
+    actions={[{ label: 'Request a Free Estimate', href: '/contact-us/' }, phone]}
+  />
+
+  <MediaCards
+    align="center"
+    columns={3}
+    variant="solid"
+    eyebrow="Cities"
+    title="Six cities, one Fort Myers crew"
+    titleAccent="one Fort Myers crew"
+    body="Open a city for what we do there, how permits work, and the questions people ask before they book."
+    items={areas.map((area) => ({
+      title: area.name,
+      body: area.summary,
+      href: areaPath(area.slug),
+      icon: 'lucide:map-pin',
+      tone: 'copper' as const,
+      linkLabel: 'View city',
+    }))}
+  />
+
+  <FAQ
+    background="muted"
+    align="center"
+    eyebrow="Common questions"
+    title="Service area questions"
+    body="City pages go further on permits and the kind of work we already do in that place."
+    items={areaIndexFaqs}
+    schema={false}
+  />
+
+  <CTABanner
+    background="accent"
+    title="Tell us the city when you call"
+    body={`The office is in Fort Myers. Hours are ${site.business.hoursLabel}. Name the city and the room and we will schedule the free visit.`}
+    actions={[{ label: 'Request a Free Estimate', href: '/contact-us/' }, phone]}
+  />
+</BaseLayout>

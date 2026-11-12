@@ -11,7 +11,8 @@ import FeatureSplit from '../components/blocks/FeatureSplit.astro';
 import FAQ from '../components/blocks/FAQ.astro';
 import CTABanner from '../components/blocks/CTABanner.astro';
 import { site } from '../config/site';
-import { descriptions, faqs } from '../data/faqs';
+import { descriptions, servicesHubFaqs } from '../data/faqs';
+import { services, servicePath } from '../data/services';
 import hero from '../assets/markle/hero-page.webp';
 import introPhoto from '../assets/markle/tile-work.webp';
 import tileInstall from '../assets/markle/tile-install.webp';
@@ -28,15 +29,19 @@ const estimate = { label: 'Request a Free Estimate', href: '/contact-us/' };
 ---
 
 <BaseLayout
-  title="Our Services – Markle Tile"
+  title="Tile, Kitchen & Bath Remodeling in Fort Myers"
   titleExact
   description={descriptions.services}
   breadcrumbs={[
     { name: 'Home', href: '/' },
     { name: 'Our Services', href: '/our-services/' },
   ]}
-  faqs={faqs}
-  service={{ name: 'Tile Installation & Renovation', description: descriptions.services }}
+  faqs={servicesHubFaqs}
+  service={{
+    name: 'Tile and renovation services',
+    description: descriptions.services,
+    url: '/our-services/',
+  }}
 >
   <OverlayHero
     size="short"
@@ -44,7 +49,7 @@ const estimate = { label: 'Request a Free Estimate', href: '/contact-us/' };
     image={hero}
     imageAlt="Installer combing thinset and setting a wood-look floor tile"
     eyebrow="Our Services"
-    title="Tile Installation & Repair"
+    title="Tile and renovation services"
   />
 
   <Section>
@@ -78,49 +83,16 @@ const estimate = { label: 'Request a Free Estimate', href: '/contact-us/' };
     columns={2}
     title="Our Tile & Renovation Services"
     titleAccent="Tile & Renovation"
-    body="From small repairs to complete transformations — we handle every detail with care."
+    body="Open a service for the materials, timeline, and questions for that work. Tile, kitchens, and bathrooms are summarized again below."
     variant="solid"
-    items={[
-      {
-        tone: 'copper',
-        icon: 'lucide:layout-grid',
-        title: 'Tile Installation',
-        body: 'Ceramic, porcelain, and natural stone tile installation for floors, walls, backsplashes, and more.',
-        href: '#tile-installation',
-      },
-      {
-        tone: 'blue',
-        icon: 'lucide:cooking-pot',
-        title: 'Kitchen Remodels',
-        body: 'Transform your kitchen into a chef-inspired masterpiece — from simple updates to complete overhauls.',
-        href: '#kitchen-reno',
-      },
-      {
-        tone: 'sage',
-        icon: 'lucide:bath',
-        title: 'Bathroom Remodels',
-        body: 'Specialized bathroom renovations of any size — designed around your vision and lifestyle.',
-        href: '#bathroom-reno',
-      },
-      {
-        tone: 'copper',
-        icon: 'lucide:door-open',
-        title: 'Windows & Doors',
-        body: 'Professional window and door replacement for improved energy efficiency and curb appeal.',
-      },
-      {
-        tone: 'blue',
-        icon: 'lucide:ruler',
-        title: 'Trim & Molding',
-        body: 'Baseboard, crown molding, and trim installation for a polished, finished look throughout your home.',
-      },
-      {
-        tone: 'sage',
-        icon: 'lucide:brick-wall',
-        title: 'Ledgestone & Brick Veneer',
-        body: 'Exterior stacked ledgestone and brick veneer installation for stunning architectural character.',
-      },
-    ]}
+    items={services.map((service) => ({
+      tone: service.tone,
+      icon: service.icon,
+      title: service.name,
+      body: service.description,
+      href: servicePath(service.slug),
+      linkLabel: 'View service',
+    }))}
   />
 
   <FeatureSplit
@@ -161,10 +133,10 @@ const estimate = { label: 'Request a Free Estimate', href: '/contact-us/' };
     background="muted"
     align="center"
     eyebrow="Common Questions"
-    title="Service FAQs"
-    titleAccent="FAQs"
-    body="Have questions before you call? We've answered the most common ones below. For anything else, don't hesitate to reach out — we're always happy to talk through your project."
-    items={faqs}
+    title="Which service fits the job?"
+    titleAccent="fits the job"
+    body="Use these to pick a starting point. The service pages answer the questions that belong to that trade."
+    items={servicesHubFaqs}
     schema={false}
   />
 

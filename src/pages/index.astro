@@ -4,8 +4,12 @@ import OverlayHero from '../components/blocks/OverlayHero.astro';
 import MediaCards from '../components/blocks/MediaCards.astro';
 import FeatureSplit from '../components/blocks/FeatureSplit.astro';
 import Stats from '../components/blocks/Stats.astro';
+import FAQ from '../components/blocks/FAQ.astro';
 import CTABanner from '../components/blocks/CTABanner.astro';
-import { site } from '../config/site';
+import { formattedAddress, site } from '../config/site';
+import { areas, areaPath } from '../data/areas';
+import { homeFaqs } from '../data/faqs';
+import { servicePath } from '../data/services';
 import heroHome from '../assets/markle/hero-home.webp';
 import tileWorker from '../assets/markle/hero-page.webp';
 import kitchenUnderway from '../assets/markle/tile-work.webp';
@@ -24,12 +28,14 @@ const phone = {
   title="Markle Tile – General Contractor near Fort Myers, FL"
   titleExact
   description={site.description}
+  faqs={homeFaqs}
 >
   <OverlayHero
     image={heroHome}
     imageAlt="Stacked marble and stone tile slabs"
-    title="Tile and renovation done right"
-    body="We build spaces that last. From precise tile work to complete home transformations, Markle Tile handles every detail with the care it deserves."
+    title="Tile and renovation done right in Fort Myers"
+    titleAccent="Fort Myers"
+    body={`Markle Tile is a licensed Fort Myers general contractor for tile installation, kitchen and bathroom remodels, windows, doors, and trim. Estimates are free. Call ${site.business.phone}.`}
     actions={[
       { label: 'Get Started', href: '/contact-us/' },
       { label: 'View Services', href: '/our-services/', variant: 'outline-inverse' },
@@ -42,21 +48,21 @@ const phone = {
     eyebrow="What we do"
     title="Craftsmanship in Every Project"
     titleAccent="Every Project"
-    body="We build spaces that last. From precise tile work to complete home transformations, Markle Tile handles every detail with the care it deserves."
+    body="Tile is the core of the work. Kitchens, bathrooms, windows, doors, and trim are scheduled with the same Fort Myers crew."
     items={[
       {
         eyebrow: 'Tile',
         title: 'Tile installation',
-        body: 'From elegant bathroom floors to stunning kitchen backsplashes, we provide expert tile installation that combines precision craftsmanship with durable, long-lasting results.',
-        href: '/our-services/',
+        body: 'Floors, walls, backsplashes, and repairs in ceramic, porcelain, natural stone, and large-format panels up to 48×48.',
+        href: servicePath('tile-installation'),
         image: tileWorker,
         imageAlt: 'Installer setting floor tile with a trowel in Fort Myers',
       },
       {
-        eyebrow: 'Exteriors',
+        eyebrow: 'Openings',
         title: 'Windows, doors, and trim',
-        body: "Our window and door trim services give your home a polished, finished look — whether you're updating outdated molding or adding trim for the first time.",
-        href: '/our-services/',
+        body: 'Window and door replacement for energy efficiency and curb appeal, with trim and molding when the opening needs a finished edge.',
+        href: servicePath('windows-and-doors'),
         image: kitchenUnderway,
         imageAlt: 'Kitchen remodel in progress with new cabinets and windows',
       },
@@ -69,8 +75,11 @@ const phone = {
     titleAccent="transformations"
     image={blueTile}
     imageAlt="Glazed blue tile installed in a running bond pattern"
-    body="With years of experience in kitchen and bathroom renovations, we bring craftsmanship and attention to detail to every project, whether it's a simple refresh or a complete gut renovation. We work closely with homeowners to design spaces that are both beautiful and functional, built to last."
-    actions={[{ label: 'Learn More About Remodels', href: '/our-services/' }]}
+    body="Kitchen and bathroom renovations run from a single surface — a backsplash, a floor, a shower — to a full rebuild. We handle demolition, substrate, tile, and the permits a licensed Florida general contractor is required to pull."
+    actions={[
+      { label: 'Kitchen remodels', href: servicePath('kitchen-remodels') },
+      { label: 'Bathroom remodels', href: servicePath('bathroom-remodels'), variant: 'secondary' },
+    ]}
   />
 
   <Stats
@@ -79,9 +88,13 @@ const phone = {
     labelFirst
     title="Built on Quality, Measured in Results"
     titleAccent="Measured in Results"
-    body="Markle Tile has completed hundreds of residential and commercial projects across Fort Myers. We measure success by the lasting satisfaction of our clients and the durability of every installation."
+    body="Markle Tile has completed 500+ residential and commercial projects across Fort Myers and Southwest Florida over 15+ years."
     items={[
-      { value: '15+', label: 'Year in business', detail: 'Serving Fort Myers with dedication' },
+      {
+        value: '15+',
+        label: 'Years in business',
+        detail: 'Serving Fort Myers and Southwest Florida',
+      },
       { value: '500+', label: 'Projects completed', detail: 'From kitchens to commercial spaces' },
       { value: '300+', label: 'Clients served', detail: 'Residential and commercial alike' },
     ]}
@@ -102,30 +115,26 @@ const phone = {
     columns={3}
     eyebrow="Servicing Fort Myers, FL, and surrounding areas"
     title="Where We Work"
-    body="We build spaces that last. From precise tile work to complete home transformations, Markle Tile handles every detail with the care it deserves."
+    body={`The office is at ${formattedAddress}. Hours are ${site.business.hoursLabel}. The free estimate happens at the house.`}
     featureImage={aerial}
     featureImageAlt="Aerial view of Fort Myers, Florida"
-    items={[
-      {
-        eyebrow: 'Fort Myers',
-        title: 'Main office',
-        body: '11000 Metro Parkway, Unit 24, Fort Myers',
-        href: site.mapsUrl,
-        linkLabel: 'Get directions',
-      },
-      {
-        eyebrow: 'Service Radius',
-        title: 'Southwest Florida',
-        body: 'We serve Fort Myers, Cape Coral, and surrounding areas',
-      },
-      {
-        eyebrow: 'Available',
-        title: 'Monday through Friday',
-        body: '9am to 5pm local time',
-        href: phone.href,
-        linkLabel: 'Call now',
-      },
-    ]}
+    items={areas.map((area) => ({
+      eyebrow: area.navDescription,
+      title: area.name,
+      body: area.summary,
+      href: areaPath(area.slug),
+      linkLabel: 'View city',
+    }))}
+  />
+
+  <FAQ
+    align="center"
+    eyebrow="Common questions"
+    title="Questions about Markle Tile"
+    titleAccent="Markle Tile"
+    body="Short answers about who we are, where we work, and how an estimate starts. Each service and city page has its own questions."
+    items={homeFaqs}
+    schema={false}
   />
 
   <CTABanner

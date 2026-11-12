@@ -14,7 +14,12 @@ export interface FaqEntry {
 interface Props {
   breadcrumbs?: BreadcrumbEntry[];
   faqs?: FaqEntry[];
-  service?: { name: string; description?: string };
+  service?: {
+    name: string;
+    description?: string;
+    url?: string;
+    areaServed?: { type: 'City' | 'AdministrativeArea'; name: string }[];
+  };
 }
 
 const { breadcrumbs, faqs, service } = Astro.props;
@@ -65,6 +70,7 @@ const business: Record<string, unknown> = {
             '@type': 'Service',
             name: offer.name,
             description: offer.description,
+            ...(offer.url && { url: abs(offer.url) }),
           },
         })),
       },
@@ -113,12 +119,18 @@ if (faqs?.length) {
 }
 
 if (service) {
+  const serviceAreas = (service.areaServed ?? site.areaServed ?? []).map((area) => ({
+    '@type': area.type,
+    name: area.name,
+  }));
+
   graph.push({
     '@type': 'Service',
     name: service.name,
-    description: service.description,
+    ...(service.description && { description: service.description }),
+    ...(service.url && { url: abs(service.url) }),
     provider: { '@id': businessId },
-    ...(areas.length > 0 && { areaServed: areas }),
+    ...(serviceAreas.length > 0 && { areaServed: serviceAreas }),
   });
 }
 

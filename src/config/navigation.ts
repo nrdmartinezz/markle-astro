@@ -3,6 +3,8 @@
  * nav today; `MegaMenu` and `MobileNav` read the same tree in Phase 4, so the
  * upgrade is additive rather than a rewrite.
  */
+import { areas, areaPath } from '../data/areas';
+import { services, servicePath } from '../data/services';
 
 export interface NavLink {
   label: string;
@@ -51,7 +53,53 @@ export interface NavigationConfig {
 export const navigation: NavigationConfig = {
   primary: [
     { label: 'Home', href: '/' },
-    { label: 'Our Services', href: '/our-services/' },
+    {
+      label: 'Our Services',
+      href: '/our-services/',
+      panel: {
+        kind: 'mega',
+        columns: [
+          {
+            heading: 'Services',
+            links: [
+              {
+                label: 'All services',
+                href: '/our-services/',
+                description: 'Tile, remodels, windows, trim, and veneer',
+              },
+              ...services.map((service) => ({
+                label: service.name,
+                href: servicePath(service.slug),
+                description: service.navDescription,
+                icon: service.icon,
+              })),
+            ],
+          },
+          {
+            heading: 'Service areas',
+            links: [
+              {
+                label: 'All service areas',
+                href: '/service-areas/',
+                description: 'Fort Myers and Southwest Florida',
+              },
+              ...areas.map((area) => ({
+                label: area.name,
+                href: areaPath(area.slug),
+                description: area.navDescription,
+                icon: 'lucide:map-pin',
+              })),
+            ],
+          },
+        ],
+        featured: {
+          title: 'Free on-site estimate',
+          body: 'Tell us the city and the room. We schedule a no-obligation visit Monday through Friday.',
+          href: '/contact-us/',
+          cta: 'Request an estimate',
+        },
+      },
+    },
     { label: 'About Us', href: '/about-us/' },
     { label: 'Contact Us', href: '/contact-us/' },
   ],
@@ -64,9 +112,24 @@ export const navigation: NavigationConfig = {
       links: [
         { label: 'Home', href: '/' },
         { label: 'Our Services', href: '/our-services/' },
+        { label: 'Service Areas', href: '/service-areas/' },
         { label: 'About Us', href: '/about-us/' },
         { label: 'Contact Us', href: '/contact-us/' },
       ],
+    },
+    {
+      heading: 'Services',
+      links: services.map((service) => ({
+        label: service.name,
+        href: servicePath(service.slug),
+      })),
+    },
+    {
+      heading: 'Service Areas',
+      links: areas.map((area) => ({
+        label: area.name,
+        href: areaPath(area.slug),
+      })),
     },
   ],
 

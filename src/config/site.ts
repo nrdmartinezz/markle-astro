@@ -3,6 +3,7 @@
  * must be filled in for every new site. Blank optional values ship nothing —
  * an empty analytics ID means that vendor's script is never emitted.
  */
+import { serviceOffers } from '../data/services';
 
 export interface AnalyticsConfig {
   /** LogDash website ID (`data-website-id`). Blank skips the script. */
@@ -75,8 +76,8 @@ export interface SiteConfig {
   /** Places named in copy, used for areaServed schema. */
   areaServed?: { type: 'City' | 'AdministrativeArea'; name: string }[];
 
-  /** Services offered, used for hasOfferCatalog schema. */
-  offers?: { name: string; description: string }[];
+  /** Services offered, used for hasOfferCatalog schema. `url` is the service page. */
+  offers?: { name: string; description: string; url?: string }[];
 
   social: {
     facebook?: string;
@@ -124,7 +125,7 @@ export const site: SiteConfig = {
     'Licensed Fort Myers general contractor for tile installation, kitchen and bathroom remodels, windows, doors, and trim. Free estimates. Call (239) 490-3631.',
   locale: 'en-US',
 
-  announcement: 'Servicing the Fort Myers area for over 20 years',
+  announcement: 'Servicing the Fort Myers area for 15+ years',
 
   mapsUrl: 'https://www.google.com/maps/place/Markle+renovations/@26.5813972,-81.8538347,17z',
 
@@ -143,34 +144,7 @@ export const site: SiteConfig = {
     { type: 'AdministrativeArea', name: 'Lee County' },
   ],
 
-  offers: [
-    {
-      name: 'Tile Installation',
-      description:
-        'Ceramic, porcelain, and natural stone tile installation for floors, walls, backsplashes, and more.',
-    },
-    {
-      name: 'Kitchen Remodels',
-      description:
-        'Kitchen updates and full overhauls, from backsplashes and floor tile to complete rebuilds.',
-    },
-    {
-      name: 'Bathroom Remodels',
-      description: 'Bathroom renovations of any size, built for Southwest Florida’s climate.',
-    },
-    {
-      name: 'Windows & Doors',
-      description: 'Window and door replacement for energy efficiency and curb appeal.',
-    },
-    {
-      name: 'Trim & Molding',
-      description: 'Baseboard, crown molding, and trim installation for a finished look.',
-    },
-    {
-      name: 'Ledgestone & Brick Veneer',
-      description: 'Exterior stacked ledgestone and brick veneer installation.',
-    },
-  ],
+  offers: serviceOffers,
 
   business: {
     schemaType: 'GeneralContractor',

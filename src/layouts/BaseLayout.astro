@@ -26,7 +26,12 @@ interface Props {
   modifiedTime?: string;
   breadcrumbs?: BreadcrumbEntry[];
   faqs?: FaqEntry[];
-  service?: { name: string; description?: string };
+  service?: {
+    name: string;
+    description?: string;
+    url?: string;
+    areaServed?: { type: 'City' | 'AdministrativeArea'; name: string }[];
+  };
   sticky?: HeaderSticky;
 }
 
@@ -72,7 +77,7 @@ const { breadcrumbs, faqs, service, sticky = 'sticky', ...seo } = Astro.props;
     </main>
 
     <Footer />
-    <RecaptchaV3 />
+    {Astro.url.pathname === '/contact-us/' && <RecaptchaV3 />}
     <SiteFormHandler />
     {site.consent === 'banner' && <CookieConsent />}
   </body>

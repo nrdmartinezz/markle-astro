@@ -1,0 +1,77 @@
+---
+import ContentLanding from '../../components/layout/ContentLanding.astro';
+import { services, servicePath, type ServiceRecord } from '../../data/services';
+import { areas, areaPath } from '../../data/areas';
+import { markleImages } from '../../lib/markleImages';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceRecord;
+}
+
+const { service } = Astro.props;
+
+const related = services
+  .filter((item) => item.slug !== service.slug)
+  .map((item) => ({
+    title: item.name,
+    body: item.description,
+    href: servicePath(item.slug),
+    icon: item.icon,
+    tone: item.tone,
+    linkLabel: 'View service',
+  }));
+
+const cities = areas.map((area) => ({
+  title: area.name,
+  body: area.summary,
+  href: areaPath(area.slug),
+  icon: 'lucide:map-pin',
+  tone: 'copper' as const,
+  linkLabel: 'View city',
+}));
+---
+
+<ContentLanding
+  title={service.title}
+  description={service.metaDescription}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Our Services', href: '/our-services/' },
+    { name: service.name, href: servicePath(service.slug) },
+  ]}
+  faqs={service.faqs}
+  service={{
+    name: service.name,
+    description: service.description,
+    url: servicePath(service.slug),
+  }}
+  eyebrow={service.eyebrow}
+  h1={service.h1}
+  h1Accent={service.h1Accent}
+  heroImage={markleImages.heroPage}
+  heroAlt={service.heroAlt}
+  intro={service.intro}
+  sections={service.sections.map((section) => ({
+    eyebrow: section.eyebrow,
+    title: section.title,
+    titleAccent: section.titleAccent,
+    body: section.body,
+    image: markleImages[section.imageKey],
+    imageAlt: section.imageAlt,
+  }))}
+  relatedTitle="Other services"
+  relatedBody="The same Fort Myers crew quotes these alongside this work."
+  relatedItems={related}
+  alsoTitle="Cities we serve"
+  alsoBody="Every service is scheduled from the Fort Myers office."
+  alsoItems={cities}
+  faqTitle={`${service.name} questions`}
+  faqBody="These answers are only about this service. For hours and what to bring to an estimate, see the contact page."
+/>

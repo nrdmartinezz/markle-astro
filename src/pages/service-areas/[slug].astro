@@ -1,0 +1,90 @@
+---
+import type { MediaKey } from '../../data/services';
+import ContentLanding from '../../components/layout/ContentLanding.astro';
+import { services, servicePath } from '../../data/services';
+import { areas, areaPath, type AreaRecord } from '../../data/areas';
+import { markleImages } from '../../lib/markleImages';
+
+export function getStaticPaths() {
+  return areas.map((area) => ({
+    params: { slug: area.slug },
+    props: { area },
+  }));
+}
+
+interface Props {
+  area: AreaRecord;
+}
+
+const { area } = Astro.props;
+
+const areaImages: Record<string, MediaKey> = {
+  'fort-myers': 'serviceArea',
+  'cape-coral': 'localBusiness',
+  'bonita-springs': 'contractor',
+  estero: 'bathroom',
+  naples: 'serviceArea',
+  'lehigh-acres': 'localBusiness',
+};
+
+const serviceCards = services.map((service) => ({
+  title: service.name,
+  body: service.description,
+  href: servicePath(service.slug),
+  icon: service.icon,
+  tone: service.tone,
+  linkLabel: 'View service',
+}));
+
+const otherCities = areas
+  .filter((item) => item.slug !== area.slug)
+  .map((item) => ({
+    title: item.name,
+    body: item.summary,
+    href: areaPath(item.slug),
+    icon: 'lucide:map-pin',
+    tone: 'blue' as const,
+    linkLabel: 'View city',
+  }));
+---
+
+<ContentLanding
+  title={area.title}
+  description={area.metaDescription}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Service Areas', href: '/service-areas/' },
+    { name: area.name, href: areaPath(area.slug) },
+  ]}
+  faqs={area.faqs}
+  service={{
+    name: `Tile and renovation in ${area.name}`,
+    description: area.metaDescription,
+    url: areaPath(area.slug),
+    areaServed: area.serviceArea,
+  }}
+  eyebrow={area.eyebrow}
+  h1={area.h1}
+  h1Accent={area.h1Accent}
+  heroImage={markleImages.heroPage}
+  heroAlt={area.heroAlt}
+  intro={area.intro}
+  sections={[
+    {
+      eyebrow: area.section.eyebrow,
+      title: area.section.title,
+      titleAccent: area.section.titleAccent,
+      body: area.section.body,
+      image: markleImages[areaImages[area.slug] ?? 'serviceArea'],
+      imageAlt: area.section.imageAlt,
+    },
+  ]}
+  relatedTitle={`Services in ${area.name}`}
+  relatedBody="Each service has its own page. The estimate can cover more than one of them."
+  relatedItems={serviceCards}
+  alsoTitle="Other cities"
+  alsoBody="One crew covers the list below from the Fort Myers office."
+  alsoItems={otherCities}
+  faqTitle={`${area.name} questions`}
+  faqBody={`These answers are about working in ${area.name}. Service details live on the service pages.`}
+/>

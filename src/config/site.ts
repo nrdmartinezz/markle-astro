@@ -181,7 +181,7 @@ export const site: SiteConfig = {
   },
 
   verification: {
-    google: '',
+    google: 'c6iJoXoR94EPKWzyT44-pNVqUoMhC69Qwc2BcoJRjxI',
     bing: '',
     meta: '',
   },

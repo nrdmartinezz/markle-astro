@@ -1,6 +1,6 @@
 {
   "require": {
-    "phpmailer/phpmailer": "^7.2"
+    "phpmailer/phpmailer": "^7.4"
   },
   "config": {
     "sort-packages": true

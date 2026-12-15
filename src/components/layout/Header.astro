@@ -25,11 +25,9 @@ const currentPath = Astro.url.pathname;
 const positioned = sticky !== 'static';
 ---
 
-{
-  site.announcement && (
-    <p class="bg-accent-600 text-ink-inverse px-4 py-2 text-center text-sm">{site.announcement}</p>
-  )
-}
+{site.announcement && (
+  <p class="bg-accent-600 text-ink-inverse px-4 py-2 text-center text-sm">{site.announcement}</p>
+)}
 
 <header
   data-sticky={sticky}
@@ -62,13 +60,11 @@ const positioned = sticky !== 'static';
       </div>
 
       <div class="flex items-center gap-2">
-        {
-          navigation.cta && (
-            <Button href={navigation.cta.href} size="md" class="whitespace-nowrap max-md:hidden">
-              {navigation.cta.label}
-            </Button>
-          )
-        }
+        {navigation.cta && (
+          <Button href={navigation.cta.href} size="md" class="whitespace-nowrap max-md:hidden">
+            {navigation.cta.label}
+          </Button>
+        )}
 
         <MobileNav currentPath={currentPath} />
       </div>

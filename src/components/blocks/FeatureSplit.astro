@@ -45,20 +45,18 @@ const paragraphs = body?.split(/\n\n+/).filter(Boolean) ?? [];
 <Section id={id} background={background} spacing={spacing}>
   <Container width={width} layout="row" gap="lg">
     <div class:list={['w-full md:w-1/2', reverse ? 'md:order-2' : 'md:order-1']}>
-      {
-        image ? (
-          <Image
-            src={image}
-            alt={imageAlt}
-            widths={[480, 768, 1024]}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            loading="lazy"
-            class="w-full rounded-lg object-cover"
-          />
-        ) : (
-          <div class="bg-surface-muted aspect-4/3 w-full rounded-lg" aria-hidden="true" />
-        )
-      }
+      {image ? (
+        <Image
+          src={image}
+          alt={imageAlt}
+          widths={[480, 768, 1024]}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          loading="lazy"
+          class="w-full rounded-lg object-cover"
+        />
+      ) : (
+        <div class="bg-surface-muted aspect-4/3 w-full rounded-lg" aria-hidden="true" />
+      )}
     </div>
 
     <div
@@ -67,69 +65,57 @@ const paragraphs = body?.split(/\n\n+/).filter(Boolean) ?? [];
         reverse ? 'md:order-1' : 'md:order-2',
       ]}
     >
-      {
-        eyebrow && (
-          <p
-            class:list={[
-              'text-sm font-semibold tracking-wide uppercase',
-              onColor ? 'opacity-80' : 'text-accent-600',
-            ]}
-          >
-            {eyebrow}
-          </p>
-        )
-      }
-      {
-        title && (
-          <AccentHeading
-            level={titleLevel}
-            title={title}
-            titleAccent={onColor ? undefined : titleAccent}
-            accentBreak={accentBreak}
-            class={onColor ? 'text-inherit' : undefined}
-          />
-        )
-      }
-      {
-        paragraphs.map((paragraph) => (
-          <p class:list={['max-w-reading', onColor ? 'opacity-90' : 'text-ink-muted']}>
-            {paragraph}
-          </p>
-        ))
-      }
+      {eyebrow && (
+        <p
+          class:list={[
+            'text-sm font-semibold tracking-wide uppercase',
+            onColor ? 'opacity-80' : 'text-accent-600',
+          ]}
+        >
+          {eyebrow}
+        </p>
+      )}
+      {title && (
+        <AccentHeading
+          level={titleLevel}
+          title={title}
+          titleAccent={onColor ? undefined : titleAccent}
+          accentBreak={accentBreak}
+          class={onColor ? 'text-inherit' : undefined}
+        />
+      )}
+      {paragraphs.map((paragraph) => (
+        <p class:list={['max-w-reading', onColor ? 'opacity-90' : 'text-ink-muted']}>{paragraph}</p>
+      ))}
 
-      {
-        bullets.length > 0 && (
-          <ul class="flex flex-col gap-2">
-            {bullets.map((bullet) => {
-              const text = typeof bullet === 'string' ? bullet : bullet.text;
-              const bulletId = typeof bullet === 'string' ? undefined : bullet.id;
-              return (
-                <li id={bulletId} class="flex items-start gap-3">
-                  <Icon
-                    name="lucide:check"
-                    class:list={['mt-1 size-5 shrink-0', onColor ? 'opacity-80' : 'text-brand-600']}
-                    aria-hidden="true"
-                  />
-                  <span>{text}</span>
-                </li>
-              );
-            })}
-          </ul>
-        )
-      }
+      {bullets.length > 0 && (
+        <ul class="flex flex-col gap-2">
+          {bullets.map((bullet) => {
+            const text = typeof bullet === 'string' ? bullet : bullet.text;
+            const bulletId = typeof bullet === 'string' ? undefined : bullet.id;
+            return (
+              <li id={bulletId} class="flex items-start gap-3">
+                <Icon
+                  name="lucide:check"
+                  class:list={['mt-1 size-5 shrink-0', onColor ? 'opacity-80' : 'text-brand-600']}
+                  aria-hidden="true"
+                />
+                <span>{text}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
 
-      {
-        actions.length > 0 && (
-          <div class="flex flex-wrap gap-3">
-            {actions.map((action) => (
-              <Button href={action.href} variant={action.variant ?? 'primary'}>
-                {action.label}
-              </Button>
-            ))}
-          </div>
-        )
-      }
+      {actions.length > 0 && (
+        <div class="flex flex-wrap gap-3">
+          {actions.map((action) => (
+            <Button href={action.href} variant={action.variant ?? 'primary'}>
+              {action.label}
+            </Button>
+          ))}
+        </div>
+      )}
     </div>
   </Container>
 </Section>

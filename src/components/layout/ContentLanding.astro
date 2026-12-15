@@ -98,21 +98,19 @@ const estimate = { label: 'Request a Free Estimate', href: '/contact-us/' };
     actions={[estimate, phone]}
   />
 
-  {
-    sections.map((section, index) => (
-      <FeatureSplit
-        reverse={index % 2 === 1}
-        background={index % 2 === 1 ? 'muted' : 'base'}
-        eyebrow={section.eyebrow}
-        title={section.title}
-        titleAccent={section.titleAccent}
-        image={section.image}
-        imageAlt={section.imageAlt}
-        body={section.body}
-        actions={index === 0 ? [estimate] : []}
-      />
-    ))
-  }
+  {sections.map((section, index) => (
+    <FeatureSplit
+      reverse={index % 2 === 1}
+      background={index % 2 === 1 ? 'muted' : 'base'}
+      eyebrow={section.eyebrow}
+      title={section.title}
+      titleAccent={section.titleAccent}
+      image={section.image}
+      imageAlt={section.imageAlt}
+      body={section.body}
+      actions={index === 0 ? [estimate] : []}
+    />
+  ))}
 
   <MediaCards
     background="muted"
@@ -124,18 +122,16 @@ const estimate = { label: 'Request a Free Estimate', href: '/contact-us/' };
     items={relatedItems}
   />
 
-  {
-    alsoItems.length > 0 && alsoTitle && (
-      <MediaCards
-        align="center"
-        columns={3}
-        variant="solid"
-        title={alsoTitle}
-        body={alsoBody}
-        items={alsoItems}
-      />
-    )
-  }
+  {alsoItems.length > 0 && alsoTitle && (
+    <MediaCards
+      align="center"
+      columns={3}
+      variant="solid"
+      title={alsoTitle}
+      body={alsoBody}
+      items={alsoItems}
+    />
+  )}
 
   <FAQ
     background="base"

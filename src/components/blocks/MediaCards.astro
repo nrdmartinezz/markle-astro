@@ -74,63 +74,32 @@ const gridClass =
       centered={align === 'center'}
     />
 
-    {
-      featureImage && (
-        <Image
-          src={featureImage}
-          alt={featureImageAlt}
-          widths={[768, 1200, 1600]}
-          sizes="100vw"
-          class="w-full rounded-xl object-cover"
-        />
-      )
-    }
+    {featureImage && (
+      <Image
+        src={featureImage}
+        alt={featureImageAlt}
+        widths={[768, 1200, 1600]}
+        sizes="100vw"
+        class="w-full rounded-xl object-cover"
+      />
+    )}
 
     <ul class:list={['grid w-full gap-6', gridClass]}>
-      {
-        items.map((item) => (
-          <li>
-            {variant === 'photo' ? (
-              <article class="flex h-full flex-col overflow-hidden rounded-xl">
-                {item.image && (
-                  <Image
-                    src={item.image}
-                    alt={item.imageAlt ?? ''}
-                    widths={[480, 768]}
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    class="aspect-4/3 w-full object-cover"
-                  />
-                )}
-                <div
-                  data-bg="accent"
-                  class="bg-accent-600 flex flex-1 flex-col gap-2 p-6 text-white"
-                >
-                  {item.eyebrow && <p class="text-sm">{item.eyebrow}</p>}
-                  <h3 class="text-2xl font-semibold text-inherit">{item.title}</h3>
-                  {item.body && <p class="text-white/90">{item.body}</p>}
-                  {item.href && (
-                    <a
-                      href={item.href}
-                      class="mt-auto inline-flex min-h-11 items-center gap-1 pt-2 font-medium text-white no-underline"
-                    >
-                      {item.linkLabel ?? 'Learn More'}
-                      <Icon name="lucide:chevron-right" class="size-4" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </article>
-            ) : (
-              <article
-                class:list={[
-                  'flex h-full flex-col gap-4 rounded-2xl p-6 text-white',
-                  tones[item.tone ?? 'copper'],
-                ]}
-              >
-                {item.icon && (
-                  <span class="inline-flex size-12 items-center justify-center rounded-lg bg-white/20">
-                    <Icon name={item.icon} class="size-6" aria-hidden="true" />
-                  </span>
-                )}
+      {items.map((item) => (
+        <li>
+          {variant === 'photo' ? (
+            <article class="flex h-full flex-col overflow-hidden rounded-xl">
+              {item.image && (
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt ?? ''}
+                  widths={[480, 768]}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  class="aspect-4/3 w-full object-cover"
+                />
+              )}
+              <div data-bg="accent" class="bg-accent-600 flex flex-1 flex-col gap-2 p-6 text-white">
+                {item.eyebrow && <p class="text-sm">{item.eyebrow}</p>}
                 <h3 class="text-2xl font-semibold text-inherit">{item.title}</h3>
                 {item.body && <p class="text-white/90">{item.body}</p>}
                 {item.href && (
@@ -142,11 +111,35 @@ const gridClass =
                     <Icon name="lucide:chevron-right" class="size-4" aria-hidden="true" />
                   </a>
                 )}
-              </article>
-            )}
-          </li>
-        ))
-      }
+              </div>
+            </article>
+          ) : (
+            <article
+              class:list={[
+                'flex h-full flex-col gap-4 rounded-2xl p-6 text-white',
+                tones[item.tone ?? 'copper'],
+              ]}
+            >
+              {item.icon && (
+                <span class="inline-flex size-12 items-center justify-center rounded-lg bg-white/20">
+                  <Icon name={item.icon} class="size-6" aria-hidden="true" />
+                </span>
+              )}
+              <h3 class="text-2xl font-semibold text-inherit">{item.title}</h3>
+              {item.body && <p class="text-white/90">{item.body}</p>}
+              {item.href && (
+                <a
+                  href={item.href}
+                  class="mt-auto inline-flex min-h-11 items-center gap-1 pt-2 font-medium text-white no-underline"
+                >
+                  {item.linkLabel ?? 'Learn More'}
+                  <Icon name="lucide:chevron-right" class="size-4" aria-hidden="true" />
+                </a>
+              )}
+            </article>
+          )}
+        </li>
+      ))}
     </ul>
   </Container>
 </Section>

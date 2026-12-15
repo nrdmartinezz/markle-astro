@@ -23,21 +23,19 @@ const {
 } = Astro.props;
 ---
 
-{
-  (eyebrow || title || body) && (
-    <div class:list={['flex w-full flex-col gap-3', centered && 'items-center text-center']}>
-      {eyebrow && (
-        <p class="text-accent-600 text-sm font-semibold tracking-wide uppercase">{eyebrow}</p>
-      )}
-      {title && (
-        <AccentHeading
-          level={level}
-          title={title}
-          titleAccent={titleAccent}
-          accentBreak={accentBreak}
-        />
-      )}
-      {body && <p class="max-w-reading text-ink-muted text-lg">{body}</p>}
-    </div>
-  )
-}
+{(eyebrow || title || body) && (
+  <div class:list={['flex w-full flex-col gap-3', centered && 'items-center text-center']}>
+    {eyebrow && (
+      <p class="text-accent-600 text-sm font-semibold tracking-wide uppercase">{eyebrow}</p>
+    )}
+    {title && (
+      <AccentHeading
+        level={level}
+        title={title}
+        titleAccent={titleAccent}
+        accentBreak={accentBreak}
+      />
+    )}
+    {body && <p class="max-w-reading text-ink-muted text-lg">{body}</p>}
+  </div>
+)}

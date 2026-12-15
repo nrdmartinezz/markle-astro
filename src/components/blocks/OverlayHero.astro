@@ -62,16 +62,14 @@ const {
     {eyebrow && <p class="text-sm font-semibold tracking-wide text-white uppercase">{eyebrow}</p>}
     <AccentHeading level={1} title={title} titleAccent={titleAccent} class="text-inherit" />
     {body && <p class="max-w-reading text-lg text-white/90">{body}</p>}
-    {
-      actions.length > 0 && (
-        <div class:list={['flex flex-wrap gap-3', align === 'center' && 'justify-center']}>
-          {actions.map((action) => (
-            <Button href={action.href} variant={action.variant ?? 'primary'} size="lg">
-              {action.label}
-            </Button>
-          ))}
-        </div>
-      )
-    }
+    {actions.length > 0 && (
+      <div class:list={['flex flex-wrap gap-3', align === 'center' && 'justify-center']}>
+        {actions.map((action) => (
+          <Button href={action.href} variant={action.variant ?? 'primary'} size="lg">
+            {action.label}
+          </Button>
+        ))}
+      </div>
+    )}
   </Container>
 </section>

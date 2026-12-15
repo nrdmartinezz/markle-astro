@@ -36,39 +36,33 @@ const defaultVariant = background === 'brand' || background === 'inverse' ? 'inv
 <Section background={background} spacing={spacing}>
   <Container width={width} align={align} gap="md">
     {eyebrow && <p class="text-sm font-semibold tracking-wide uppercase opacity-80">{eyebrow}</p>}
-    {
-      title && (
-        <AccentHeading
-          level={titleLevel}
-          title={title}
-          titleAccent={titleAccent}
-          accentBreak={accentBreak}
-          class="text-inherit"
-        />
-      )
-    }
+    {title && (
+      <AccentHeading
+        level={titleLevel}
+        title={title}
+        titleAccent={titleAccent}
+        accentBreak={accentBreak}
+        class="text-inherit"
+      />
+    )}
     {body && <p class="max-w-reading text-lg opacity-90">{body}</p>}
 
     <div class:list={['flex flex-wrap gap-3', align === 'center' && 'justify-center']}>
-      {
-        actions.map((action) => (
-          <Button href={action.href} variant={action.variant ?? defaultVariant} size="lg">
-            {action.label}
-          </Button>
-        ))
-      }
+      {actions.map((action) => (
+        <Button href={action.href} variant={action.variant ?? defaultVariant} size="lg">
+          {action.label}
+        </Button>
+      ))}
     </div>
 
-    {
-      image && (
-        <Image
-          src={image}
-          alt={imageAlt}
-          widths={[640, 960, 1400]}
-          sizes="(max-width: 768px) 100vw, 80vw"
-          class="mt-2 w-full rounded-lg object-cover"
-        />
-      )
-    }
+    {image && (
+      <Image
+        src={image}
+        alt={imageAlt}
+        widths={[640, 960, 1400]}
+        sizes="(max-width: 768px) 100vw, 80vw"
+        class="mt-2 w-full rounded-lg object-cover"
+      />
+    )}
   </Container>
 </Section>

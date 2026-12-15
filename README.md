@@ -25,16 +25,22 @@ until a project needs one.
 
 ## Commands
 
-| Command           | Does                                                     |
-| ----------------- | -------------------------------------------------------- |
-| `npm run dev`     | Generates the theme, then starts the dev server on :4321 |
-| `npm run build`   | Generates the theme, then builds to `dist/`              |
-| `npm run verify`  | Generates the theme, then `astro check` + Prettier check |
-| `npm run format`  | Writes Prettier formatting                               |
-| `npm run audit`   | Lighthouse CI + pa11y against the built site             |
-| `npm run php:dev` | Build, install PHPMailer, serve `dist/` for form testing |
+| Command                    | Does                                                     |
+| -------------------------- | -------------------------------------------------------- |
+| `npm run dev`              | Generates the theme, then starts the dev server on :4321 |
+| `npm run build`            | Generates the theme, then builds to `dist/`              |
+| `npm run verify`           | Generates the theme, then `astro check` + Prettier check |
+| `npm run format`           | Writes Prettier formatting                               |
+| `npm run audit`            | Lighthouse CI + pa11y against the built site             |
+| `npm run audit:lh:local`   | Lighthouse only — preview already on :4321               |
+| `npm run audit:a11y:local` | pa11y only — preview already on :4321                    |
+| `npm run php:dev`          | Build, install PHPMailer, serve `dist/` for form testing |
 
 Build the style guide into a production bundle with `STYLEGUIDE=1 npm run build`.
+
+### CI and `package-lock.json`
+
+GitHub Actions runs **`npm ci`**, which fails if `package.json` and `package-lock.json` are out of sync (common if dependencies or scripts change but the lock file was not committed). After any change to `package.json` or overrides, run **`npm install`** locally and commit **both** files together.
 
 ## Docs
 
